@@ -90,8 +90,8 @@ header{padding:0 4%;gap:5px}
 #tops .chip:nth-child(-n+3):before{background:radial-gradient(#726d603b .65px,transparent 1px) 0 0/5px 5px,radial-gradient(#fff9 1px,transparent 1.5px) 0 0/7px 8px,var(--tone)}
 #tops .chip:last-child:before{background:linear-gradient(145deg,#fafaf9 28%,#bdb9b4 31%,#ece8e3 32%,#fff 65%,#cdc8c2 68%,#fafafa 70%)}
 #studio .chip.active{outline:2px solid #434c3f;outline-offset:0}
-#topHint{margin:10px 0}
-#devices input[type=checkbox]{width:20px;height:20px;accent-color:#30372d;margin:0}#devices label b{margin-left:auto}#tops .chip:last-child{grid-column:span 2}
+#siteCheck{margin:10px 0 0}
+#devices input[type=checkbox]{width:20px;height:20px;accent-color:#30372d;margin:0}#devices label b{margin-left:auto}
 
 #hoodDialog{width:min(590px,94%)}
 #hoodView{width:100%;height:clamp(220px,46dvh,440px);background:radial-gradient(#fff,#eeeae2);border-radius:15px;display:block;touch-action:none;cursor:grab}
@@ -114,7 +114,7 @@ header{padding:0 4%;gap:5px}
 <dialog id="studio"><div class="line"><h2 id="title"></h2><button class="close" aria-label="닫기" onclick="studio.close()">×</button></div><div class="editor"><div class="stage"><canvas id="view" aria-label="가구 3D 미리보기"></canvas><canvas id="planView" aria-label="싱크대 평면도" hidden></canvas><button id="quickPrice" onclick="revealPrice()" aria-label="예상 견적 내역 보기"></button><div class="tools"><button id="planBtn" onclick="flat=!flat;render()">평면도</button><button onclick="flat=false;angle=0;render()">정면</button><button onclick="flat=false;angle=.48;render()">사선</button><button id="toggle" onclick="inside=!inside;render()">내부 보기</button></div></div>
 <div><div class="line"><span class="muted">드래그해서 회전해 보세요</span><button class="muted" onclick="start(state.i,null,editing)">↺ 초기화</button></div><div id="layoutBox" hidden><h3>주방 배치</h3><div class="row" id="layouts"></div><p class="muted" id="layoutHelp"></p></div><h3>가구 크기 <span class="muted">mm</span></h3><div id="dims"></div><div id="books" hidden><h3>선반 구성</h3><div class="row" id="bookRows"></div><label><input type="checkbox" id="bookDoor">하단 도어 추가</label></div><div id="more"></div><h3 id="kind"></h3><div class="row" id="options"></div><div id="splitPanel" hidden>
 <div class="row" id="splitPick"><label>가로<select id="colsPick" aria-label="가로 열 수"></select></label><label>세로<select id="rowsPick" aria-label="세로 단 수"></select></label></div>
-<p id="splitInfo"></p><p id="splitRule" class="muted"></p></div><div id="bays"></div><div id="entry" hidden><h3>손잡이 위치</h3><p class="muted">왼쪽 문부터 순서대로 눌러 위치를 바꾸세요.</p><div class="row" id="pulls"></div><p class="muted">길이 128mm · 바닥부터 손잡이 중심까지 1,000mm</p></div><div id="devices" hidden><b>쿡탑 하부 · 600mm 3단 서랍</b><label><input id="squareBowl" type="checkbox">사각볼 · 엠보 포함 <b>+350,000원</b></label><label><input id="waterfall" type="checkbox">폭포수전 <b>+100,000원</b></label><label><input id="dw" type="checkbox">식기세척기 추가 (600mm)</label><p class="muted" id="dwHint"></p><h3>후드</h3><div class="row" id="hoods"></div><p class="muted" id="hoodNote"></p><button class="option" id="zoomHood" onclick="showHood()">후드 3D 확대 ↗</button></div><h3>도어·서랍 앞판　<span class="muted" id="finish"></span></h3><div class="row" id="colors"></div><p class="muted">목대는 제조사 규격에 따릅니다. 화면 색상은 예시입니다.</p><div id="extra" hidden><h3>상부장</h3><div class="row" id="uppers"></div><h3>상판 제조사</h3><div class="row" id="makersUI"></div><h3>상판 색상　<span class="muted" id="stoneName"></span></h3><div class="row" id="tops"></div><p id="topHint" class="muted"></p><p class="muted">LG 오로라 선택 시 1m당 150,000원 추가</p><p class="muted">높이는 상판까지의 치수입니다. 상부장은 뒷벽에만 설치되며 선택 시 전체 높이에 1,350mm가 더해집니다. 배관과 후드 위치는 현장 확인이 필요합니다.</p></div><div id="costing"><details><summary><span>예상 견적 · 예시</span><b id="amount"></b></summary><div id="priceLines"></div></details><p class="muted">시안용 예시 가격입니다. 배송·설치는 주문서에서 선택하세요.</p><button class="pill addBag" onclick="addBag(state)">장바구니 담기 →</button></div><button class="pill dark" onclick="savePlan()"><span id="saveLabel">내 설계함에 저장</span> <span class="arrow">→</span></button><button id="copyPlan" hidden onclick="savePlan(true)">새 설계로 저장</button><p class="muted" style="margin-top:10px">선택 범위는 시안용이며 제작 전 실측이 필요합니다.</p></div></div></dialog>
+<p id="splitInfo"></p><p id="splitRule" class="muted"></p></div><div id="bays"></div><div id="entry" hidden><h3>손잡이 위치</h3><p class="muted">왼쪽 문부터 순서대로 눌러 위치를 바꾸세요.</p><div class="row" id="pulls"></div><p class="muted">길이 128mm · 바닥부터 손잡이 중심까지 1,000mm</p></div><div id="devices" hidden><b>쿡탑 하부 · 600mm 3단 서랍</b><label><input id="squareBowl" type="checkbox">사각볼 · 엠보 포함 <b>+350,000원</b></label><label><input id="waterfall" type="checkbox">폭포수전 <b>+100,000원</b></label><label><input id="dw" type="checkbox">식기세척기 추가 (600mm)</label><p class="muted" id="dwHint"></p><h3>후드</h3><div class="row" id="hoods"></div><p class="muted" id="hoodNote"></p><button class="option" id="zoomHood" onclick="showHood()">후드 3D 확대 ↗</button></div><h3>도어·서랍 앞판　<span class="muted" id="finish"></span></h3><div class="row" id="colors"></div><p class="muted">목대는 제조사 규격에 따릅니다. 화면 색상은 예시입니다.</p><div id="extra" hidden><h3>상부장</h3><div class="row" id="uppers"></div><h3>상판 제조사</h3><div class="row" id="makersUI"></div><h3>상판 색상　<span class="muted" id="stoneName"></span></h3><div class="row" id="tops"></div><p class="muted" id="siteCheck">배관과 후드 위치는 현장 확인이 필요합니다.</p></div><div id="costing"><details><summary><span>예상 견적 · 예시</span><b id="amount"></b></summary><div id="priceLines"></div></details><p class="muted">시안용 예시 가격입니다. 배송·설치는 주문서에서 선택하세요.</p><button class="pill addBag" onclick="addBag(state)">장바구니 담기 →</button></div><button class="pill dark" onclick="savePlan()"><span id="saveLabel">내 설계함에 저장</span> <span class="arrow">→</span></button><button id="copyPlan" hidden onclick="savePlan(true)">새 설계로 저장</button><p class="muted" style="margin-top:10px">선택 범위는 시안용이며 제작 전 실측이 필요합니다.</p></div></div></dialog>
 <dialog id="library"><div class="line"><h2>내 설계함</h2><button class="close" aria-label="닫기" onclick="library.close()">×</button></div><p class="muted" id="notice"></p><div id="plans"></div></dialog>
 <script>
 const products=[
@@ -350,7 +350,7 @@ function mixColor(col,shade){
  return mixed
 }
 const hoodOrder=[1,2,3,0]
-const hoodNotes=['후드를 설치하지 않습니다.','상부장 아래에서 얇은 흡입판이 앞으로 나옵니다.','쿡탑 위에 금속 덕트와 넓은 흡입판이 노출됩니다.','후드 본체를 장 안에 넣고 하단에 필터만 노출합니다.']
+const hoodNotes=['후드를 설치하지 않습니다.','상부장 아래에서 얇은 흡입판이 앞으로 나옵니다.','쿡탑 위에 금속 덕트와 넓은 흡입판이 노출됩니다.','장 안에 매립되어 아래에서 필터가 보입니다.']
 function hoodModel(ctx,s,yaw,elevation,scale,detail=false){
  const c=Math.cos(yaw),t=Math.sin(yaw),u=elevation,under=u<0
  const project=([x,y,z])=>[x*c+z*t,-y+(z*c-x*t)*u]
@@ -391,7 +391,7 @@ function hoodModel(ctx,s,yaw,elevation,scale,detail=false){
  }
  function appliance(){
   if(s.hood===1){
-   block(-299,0,0,598,56,305,steel)
+   block(-299,0,0,598,40,305,steel)
    block(-291,3,304,582,31,143,'#393c3d','#7c8182','#b7bdbe','#868e8d')
    block(-299,0,445,598,39,19,steel)
    block(-295,4,464,590,25,2,'#343738')
@@ -423,9 +423,9 @@ function hoodModel(ctx,s,yaw,elevation,scale,detail=false){
   }
  }
  if(s.hood===2){appliance();return}
- if(under)cupboard(s.hood===1?56:0)
+ if(under)cupboard(s.hood===1?40:0)
  appliance()
- if(!under)cupboard(s.hood===1?56:0)
+ if(!under)cupboard(s.hood===1?40:0)
 }
 let hoodYaw=.46,hoodTilt=-.44
 function hoodPreview(){
@@ -550,20 +550,41 @@ function draw(canvas,s,a,open,w=canvas.clientWidth,h=canvas.clientHeight){
  surface(hob,L+2,62,560,D-124,'#262627')
  for(let sign of [-1,1])surface(hob+sign*115,L+4,D*.33,176,D*.34,'#393938')
  box(x-16,L,65,32,305,32,metal);box(x-16,L+285,65,32,30,226,metal);box(x-16,L+222,261,32,67,30,metal)
- function upper(at,width){
-  if(!s.upper||width<=0)return
-  box(at,H-700,0,width,700,300,bodyColor)
-  let n=Math.ceil(width/550)
-  for(let j=0;j<n;j++)box(at+j*width/n+3,H-700,300,width/n-6,700,23,paint,true)
+ const bottom=H-700
+ function frontsAt(at,width,offset=0){
+  const count=Math.ceil(width/550)
+  for(let j=0;j<count;j++){
+   const k=t<0?j:count-1-j
+   box(at+k*width/count+3,bottom+offset,300,width/count-6,700-offset,23,paint,true)
+  }
  }
- if(!s.hood)upper(0,W)
- else{
-  upper(0,hob-300);upper(hob+300,W-hob-300)
+ function run(at,width){
+  if(!s.upper||width<=0)return
+  box(at,bottom,0,width,700,300,bodyColor)
+  frontsAt(at,width)
+ }
+ const edge=hob-300
+ if(s.hood===2){
+  const left=()=>run(0,edge),right=()=>run(edge+600,W-edge-600)
+  const [far,near]=t>=0?[right,left]:[left,right]
+  far()
   ctx.save()
-  ctx.translate((hob-hw)*c-hz*t,hh-(H-700)+(-hz*c-(hob-hw)*t)*u)
+  ctx.translate((hob-hw)*c-hz*t,hh-bottom+(-hz*c-(hob-hw)*t)*u)
   hoodModel(ctx,s,a,u,scale)
   ctx.restore()
- }
+  near()
+ }else if(s.hood===1||s.hood===3){
+  const slim=s.hood===1
+  box(s.upper?0:edge,bottom,0,s.upper?W:600,700,300,bodyColor)
+  const spans=[[edge,600,slim?40:0]]
+  if(s.upper){spans.unshift([0,edge,0]);spans.push([edge+600,W-edge-600,0])}
+  if(t>=0)spans.reverse()
+  for(const span of spans)frontsAt(...span)
+  if(slim){
+   box(edge+3,bottom,300,594,38,40,'#b5b8b8')
+   box(edge+6,bottom+6,340,588,23,2,'#434645')
+  }
+ }else run(0,W)
  for(const [px,pz,pw,pd] of parts.slice().sort((r,q)=>(q[0]-r[0])*a)){
   box(px+20,0,pz+12,pw-40,65,pd-36,'#736859')
   box(px,65,pz,pw,L-105,pd,bodyColor)
@@ -695,7 +716,7 @@ function choices(el,items,key){
  el.replaceChildren()
  items.forEach((item,j)=>{
  let b=document.createElement('button')
- if(key==='color'||key==='top'){b.style.setProperty('--tone',item);b.title=(key==='top'?stones:names)[j];b.setAttribute('aria-label',b.title);b.className='chip';b.textContent=key==='top'&&j===4?'오로라 +15만/m':b.title}
+ if(key==='color'||key==='top'){b.style.setProperty('--tone',item);b.title=(key==='top'?stones:names)[j];b.setAttribute('aria-label',b.title);b.className='chip';b.textContent=b.title}
  else{b.textContent=item;b.className='option'}
  b.onclick=()=>{state[key]=j;if(key==='shape'){dimensions();angle=.38}if(key==='opt'&&state.i<2){inside=true;delete state.modules}
  if(key==='color'){inside=false;flat=false}
@@ -804,7 +825,6 @@ function render(){
  }
  if(state.i===4){
   tops.lastChild.hidden=state.maker!==1
-  setLabel(topHint,topDescription(state))
  }
  setLabel(stoneName,stones[state.top]);setLabel(finish,names[state.color]);setLabel(toggle,inside?'도어 보기':'내부 보기')
  for(let [el,key] of [[colors,'color'],[options,'opt'],[tops,'top'],[makersUI,'maker'],[uppers,'upper'],[layouts,'shape']])Array.from(el.children).forEach((b,j)=>b.classList.toggle('active',j===state[key]&&!(key==='opt'&&state.modules)))
@@ -890,7 +910,7 @@ function specText(s){
  if(s.i===1)text+='\n손잡이 128mm · 중심 높이 1,000mm · 왼쪽 문부터 '+entryPulls(s).map(r=>r?'우':'좌').join(' / ')
  if(s.i===4)text+='\n쿡탑 하부 600mm 3단 서랍 · 식기세척기 '+(s.dw?'600mm':'없음')+' · 후드 '+hoodNames[s.hood||0]
  if(s.i===4&&!s.upper&&[1,3].includes(s.hood))text+=' · 전용 후드장 포함'
- if(s.i===4)text+='\n'+topDescription(s)+'\n'+(s.squareBowl?'사각볼 (엠보 포함) +350,000원':'기본볼')+' · '+(s.waterfall?'폭포수전 +100,000원':'기본 수전')
+ if(s.i===4)text+='\n'+(s.squareBowl?'사각볼 (엠보 포함) +350,000원':'기본볼')+' · '+(s.waterfall?'폭포수전 +100,000원':'기본 수전')
  if(s.i===5)text=text.split('\n').slice(0,2).join('\n')+'\n'+(s.opt+1)+'열 × '+s.bookRows+'단 · '+(s.bookDoor?'하단 도어 '+names[s.color]:'오픈형')
  return text+'\n목대는 제조사 규격에 따릅니다.'
 }
@@ -914,10 +934,6 @@ const railPrice=13500
 function countertopMM(s){
  const [w,,d]=s.size
  return w+(s.shape===1?s.right-d:s.shape===2?s.right+s.left-2*d:s.shape===3?s.island:0)
-}
-function topDescription(s){
- const m=countertopMM(s)/1000
- return m+'m × 160,000원'+(s.top===4?' · 오로라 +150,000원/m':'')+' · 상판 합계 '+won(countertopMM(s)*(s.top===4?310:160))
 }
 const quotes=new WeakMap()
 function estimate(s){
